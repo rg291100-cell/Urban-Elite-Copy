@@ -43,6 +43,7 @@ export type RootStackParamList = {
     VendorNotificationSettings: undefined;
     VendorSupportHelp: undefined;
     VendorQuestionnaire: undefined;
+    PremiumMembership: undefined;
 };
 
 export type TabParamList = {
