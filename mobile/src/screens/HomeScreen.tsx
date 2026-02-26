@@ -8,7 +8,7 @@ import { Theme } from '../theme';
 import { RootStackParamList } from '../types/navigation';
 import { homeAPI } from '../services/api';
 
-import { Zap, Scissors, User, Sparkles, Plug, Droplets, PaintRoller, Wind, Hammer, Search, Bell, Clock, Cpu, Wrench } from 'lucide-react-native';
+import { Zap, Scissors, User, Sparkles, Plug, Droplets, PaintRoller, Wind, Hammer, Search, Bell, Clock, Cpu, Wrench, Crown } from 'lucide-react-native';
 
 const CATEGORY_ICONS: { [key: string]: any } = {
     'INSTA HELP': Clock,
@@ -105,6 +105,22 @@ const HomeScreen = () => {
                     />
                 </View>
             </View>
+
+            {/* Premium Banner */}
+            <TouchableOpacity
+                style={styles.premiumBanner}
+                onPress={() => navigation.navigate('PremiumMembership')}
+            >
+                <View style={styles.premiumContent}>
+                    <View style={styles.premiumTextContainer}>
+                        <Text style={styles.premiumTitle}>Urban Elite <Text style={styles.premiumGold}>Premium</Text></Text>
+                        <Text style={styles.premiumSubtitle}>Get priority bookings & no fees</Text>
+                    </View>
+                    <View style={styles.premiumIconBox}>
+                        <Crown size={24} color="#D4AF37" fill="#D4AF37" />
+                    </View>
+                </View>
+            </TouchableOpacity>
         </View>
     );
 
@@ -146,14 +162,21 @@ const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: Theme.colors.background },
     header: { paddingHorizontal: 20, paddingTop: 10, marginBottom: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     logoContainer: { flexDirection: 'row', alignItems: 'center' },
-    logoIcon: { width: 40, height: 40, backgroundColor: '#0F172A', borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
-    logoIconText: { fontSize: 24, color: '#D4AF37' },
+    logoIcon: { width: 40, height: 40, backgroundColor: Theme.colors.brandOrange, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
+    logoIconText: { fontSize: 24, color: Theme.colors.buttonPeach },
     headerTitle: { fontSize: 22, fontWeight: Theme.typography.weights.bold },
     titleUrban: { color: Theme.colors.brandOrange, fontWeight: '900', letterSpacing: -0.5 },
     titleElite: { color: Theme.colors.buttonPeach, fontWeight: '900', fontStyle: 'italic', letterSpacing: -0.5 },
     searchContainer: { paddingHorizontal: 20, marginBottom: 20 },
     searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F1F5F9', borderRadius: 15, paddingHorizontal: 15, paddingVertical: 12, borderWidth: 1, borderColor: '#E2E8F0' },
     searchInput: { marginLeft: 10, flex: 1, fontSize: 16, color: '#0F172A' },
+    premiumBanner: { marginHorizontal: 20, marginBottom: 20, backgroundColor: '#0F172A', borderRadius: 16, padding: 15, shadowColor: '#0F172A', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 8, elevation: 4 },
+    premiumContent: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+    premiumTextContainer: { flex: 1 },
+    premiumTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
+    premiumGold: { color: '#D4AF37', fontStyle: 'italic' },
+    premiumSubtitle: { color: '#94A3B8', fontSize: 12, marginTop: 4 },
+    premiumIconBox: { width: 40, height: 40, backgroundColor: 'rgba(212, 175, 55, 0.1)', borderRadius: 20, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(212, 175, 55, 0.3)' },
     gridContainer: { paddingHorizontal: 10, paddingBottom: 20 },
     gridItem: { flex: 1, alignItems: 'center', marginBottom: 25, marginHorizontal: 5 },
     iconContainer: { width: 80, height: 80, backgroundColor: '#FFFFFF', borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginBottom: 10, borderWidth: 1, borderColor: '#F1F5F9', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 5, elevation: 2 },

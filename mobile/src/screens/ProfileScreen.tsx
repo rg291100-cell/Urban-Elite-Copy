@@ -6,13 +6,34 @@ import { Theme } from '../theme';
 import { RootStackParamList } from '../types/navigation';
 import { userAPI } from '../services/api';
 import { authService } from '../services/authService';
+import {
+    User,
+    MapPin,
+    CreditCard,
+    Bell,
+    Headphones,
+    LogOut,
+    Crown,
+    Search,
+    SlidersHorizontal,
+    ChevronRight,
+    LucideIcon
+} from 'lucide-react-native';
 
-const MENU_ITEMS = [
-    { id: 'PersonalInformation', title: 'Personal Information', icon: '👤' },
-    { id: 'SavedAddresses', title: 'Saved Addresses', icon: '📍' },
-    { id: 'PaymentMethods', title: 'Payment Methods', icon: '💳' },
-    { id: 'PushNotifications', title: 'Push Notifications', icon: '🔔' },
-    { id: 'SupportHelp', title: 'Support & Help', icon: '🎧' },
+interface MenuItem {
+    id: string;
+    title: string;
+    icon: LucideIcon;
+    isPremium?: boolean;
+}
+
+const MENU_ITEMS: MenuItem[] = [
+    { id: 'PersonalInformation', title: 'Personal Information', icon: User },
+    { id: 'SavedAddresses', title: 'Saved Addresses', icon: MapPin },
+    { id: 'PremiumMembership', title: 'Premium Membership', icon: Crown, isPremium: true },
+    { id: 'PaymentMethods', title: 'Payment Methods', icon: CreditCard },
+    { id: 'PushNotifications', title: 'Push Notifications', icon: Bell },
+    { id: 'SupportHelp', title: 'Support & Help', icon: Headphones },
 ];
 
 const ProfileScreen = () => {
@@ -56,10 +77,7 @@ const ProfileScreen = () => {
                 style={styles.notificationButton}
                 onPress={() => navigation.navigate('Notifications')}
             >
-                <Image
-                    source={{ uri: 'https://cdn-icons-png.flaticon.com/512/3602/3602145.png' }}
-                    style={styles.notificationIcon}
-                />
+                <Bell size={20} color={Theme.colors.textLight} />
                 <View style={styles.notificationBadge} />
             </TouchableOpacity>
         </View>
@@ -68,16 +86,13 @@ const ProfileScreen = () => {
     const renderSearchBar = () => (
         <View style={styles.searchContainer}>
             <View style={styles.searchBar}>
-                <Text style={{ fontSize: 18, color: Theme.colors.textLight }}>🔍</Text>
+                <Search size={20} color={Theme.colors.textLight} />
                 <TextInput
                     placeholder="Search for services..."
                     placeholderTextColor={Theme.colors.textLight}
                     style={styles.searchInput}
                 />
-                <Image
-                    source={{ uri: 'https://cdn-icons-png.flaticon.com/512/3018/3018442.png' }}
-                    style={styles.filterIcon}
-                />
+                <SlidersHorizontal size={20} color={Theme.colors.buttonPeach} />
             </View>
         </View>
     );
@@ -100,15 +115,12 @@ const ProfileScreen = () => {
                     {/* Profile Header */}
                     <View style={styles.profileHeader}>
                         <View style={styles.avatarContainer}>
-                            <Image
-                                source={{ uri: 'https://cdn-icons-png.flaticon.com/512/847/847969.png' }} // Generic User Icon
-                                style={styles.avatar}
-                            />
+                            <User size={40} color={Theme.colors.brandOrange} />
                         </View>
                         <View style={styles.profileInfo}>
                             <Text style={styles.userName}>{profile?.name || 'User'}</Text>
-                            <Text style={styles.userTag}>PREMIUM ELITE MEMBER</Text>
-                            <Text style={{ fontSize: 12, color: '#A0AEC0', marginTop: 2 }}>{profile?.phone}</Text>
+                            {profile?.isPremium && <Text style={styles.userTag}>PREMIUM ELITE MEMBER</Text>}
+                            <Text style={styles.userPhone}>{profile?.phone}</Text>
                         </View>
                     </View>
 
@@ -117,20 +129,27 @@ const ProfileScreen = () => {
                         {MENU_ITEMS.map((item) => (
                             <TouchableOpacity
                                 key={item.id}
-                                style={styles.menuItem}
+                                style={[styles.menuItem, item.isPremium && styles.premiumMenuItem]}
                                 onPress={() => navigation.navigate(item.id as any)}
                             >
-                                <View style={styles.menuIconBox}>
-                                    <Text style={styles.menuIcon}>{item.icon}</Text>
+                                <View style={[styles.menuIconBox, item.isPremium && styles.premiumIconBox]}>
+                                    <item.icon
+                                        size={20}
+                                        color={item.isPremium ? '#D4AF37' : Theme.colors.brandOrange}
+                                        fill={item.isPremium ? '#D4AF37' : 'none'}
+                                    />
                                 </View>
-                                <Text style={styles.menuTitle}>{item.title}</Text>
-                                <Text style={styles.chevron}>›</Text>
+                                <Text style={[styles.menuTitle, item.isPremium && styles.premiumMenuTitle]}>
+                                    {item.title}
+                                </Text>
+                                <ChevronRight size={20} color={Theme.colors.textLight} />
                             </TouchableOpacity>
                         ))}
                     </View>
 
                     {/* Logout Button */}
                     <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+                        <LogOut size={20} color="#EF4444" style={{ marginRight: 10 }} />
                         <Text style={styles.logoutText}>Logout Account</Text>
                     </TouchableOpacity>
 
@@ -149,40 +168,39 @@ const styles = StyleSheet.create({
     header: { paddingHorizontal: 20, paddingTop: 10, marginBottom: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     logoContainer: { flexDirection: 'row', alignItems: 'center' },
     logoIcon: { width: 40, height: 40, backgroundColor: Theme.colors.brandOrange, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
-    logoIconText: { fontSize: 24, color: 'white' },
+    logoIconText: { fontSize: 24, color: Theme.colors.buttonPeach },
     headerTitle: { fontSize: 22, fontWeight: 'bold' },
     titleUrban: { color: Theme.colors.brandOrange, fontWeight: '900' },
-    titleElite: { color: Theme.colors.brandOrange, fontWeight: '900', fontStyle: 'italic' },
+    titleElite: { color: Theme.colors.buttonPeach, fontWeight: '900', fontStyle: 'italic' },
     notificationButton: { width: 40, height: 40, backgroundColor: Theme.colors.searchBg, borderRadius: 12, justifyContent: 'center', alignItems: 'center' },
-    notificationIcon: { width: 20, height: 20, tintColor: Theme.colors.textLight },
     notificationBadge: { width: 8, height: 8, backgroundColor: Theme.colors.brandOrange, borderRadius: 4, position: 'absolute', top: 10, right: 10, borderWidth: 1, borderColor: '#FFF' },
 
     // Search
     searchContainer: { paddingHorizontal: 20, marginBottom: 10 },
     searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F8FAFC', borderRadius: 15, paddingHorizontal: 15, paddingVertical: 12, borderWidth: 1, borderColor: '#E2E8F0' },
     searchInput: { marginLeft: 10, flex: 1, fontSize: 16, color: '#0F172A' },
-    filterIcon: { width: 20, height: 20, tintColor: Theme.colors.buttonPeach },
 
     contentContainer: { paddingHorizontal: 20 },
 
     // Profile Header
     profileHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 30, paddingVertical: 10 },
     avatarContainer: { width: 70, height: 70, borderRadius: 35, backgroundColor: '#F8FAFC', justifyContent: 'center', alignItems: 'center', marginRight: 20, borderWidth: 1, borderColor: '#E2E8F0', shadowColor: '#000', shadowOffset: { width: 0, height: 5 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 5 },
-    avatar: { width: 40, height: 40, tintColor: '#0F172A' },
     profileInfo: { flex: 1 },
     userName: { fontSize: 24, fontWeight: 'bold', color: '#0F172A',  },
     userTag: { fontSize: 10, fontWeight: 'bold', color: Theme.colors.buttonPeach, letterSpacing: 1, marginTop: 5 },
+    userPhone: { fontSize: 12, color: '#A0AEC0', marginTop: 2 },
 
     // Menu
     menuContainer: { marginBottom: 40 },
     menuItem: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', padding: 15, borderRadius: 20, marginBottom: 15, borderWidth: 1, borderColor: '#F1F5F9', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 5, elevation: 2 },
+    premiumMenuItem: { borderColor: 'rgba(212, 175, 55, 0.5)', backgroundColor: '#FFFCF0' },
     menuIconBox: { width: 40, height: 40, backgroundColor: '#F8FAFC', borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
-    menuIcon: { fontSize: 18, color: '#0F172A' },
+    premiumIconBox: { backgroundColor: 'rgba(212, 175, 55, 0.1)' },
     menuTitle: { flex: 1, fontSize: 16, fontWeight: 'bold', color: '#0F172A',  },
-    chevron: { fontSize: 24, color: '#CBD5E0', fontWeight: 'bold' },
+    premiumMenuTitle: { color: '#0F172A' },
 
     // Logout
-    logoutButton: { paddingVertical: 18, borderRadius: 20, borderWidth: 1, borderColor: '#FEE2E2', alignItems: 'center', backgroundColor: '#FFF5F5' },
+    logoutButton: { flexDirection: 'row', justifyContent: 'center', paddingVertical: 18, borderRadius: 20, borderWidth: 1, borderColor: '#FEE2E2', alignItems: 'center', backgroundColor: '#FFF5F5' },
     logoutText: { color: '#EF4444', fontSize: 16, fontWeight: 'bold', letterSpacing: 0.5 },
 });
 

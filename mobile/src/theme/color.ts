@@ -1,9 +1,12 @@
 export const Colors = {
-    primaryOrange: '#FFB385', // The main button color
-    darkOrange: '#E65C00',    // The "URBAN ELITE" logo text
+    primaryOrange: '#0F172A', // Deep Navy (Primary Branding) - Replaces Orange
+    darkOrange: '#D4AF37',    // Gold (Action/Accent) - Replaces Dark Orange
     background: '#FFFFFF',
-    inputBackground: '#F4F7F9',
-    textMain: '#4A5568',
-    textSecondary: '#718096',
+    inputBackground: '#F8FAFC',
+    textMain: '#0F172A',      // Deep Navy Text
+    textSecondary: '#64748B', // Muted Slate
     border: '#E2E8F0',
+    // Adding aliases for clarity if needed, but keeping original keys for compatibility
+    brandNavy: '#0F172A',
+    brandGold: '#D4AF37',
 };
